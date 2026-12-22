@@ -1,10 +1,22 @@
-# Before the Call
+<h1 align="center">Before the Call</h1>
 
-**Can the way other zebra finches turn their heads help predict which bird will call next?**
+<p align="center">
+  <img src="assets/before-the-call.webp" alt="Illustration of three zebra finches on one branch, their heads turned in different directions." width="100%">
+</p>
 
-Imagine a silent clip that ends 200 milliseconds before a single bird calls. We know a call is about to occur. The challenge is to rank the visible birds using only observations available before the cutoff. The comparison that matters is how much the neighbours add beyond each candidate's own movements, position and past calling rate.
+<h3 align="center"><em>Watch the flock. Call it first.</em></h3>
 
-**Status** · Feasibility study. The timing checker runs on a synthetic example. No real recordings have passed this project's audit yet. There is no trained model or empirical finding here.
+<p align="center">
+  <a href="#try-the-timing-check">Check the timing</a> &nbsp;·&nbsp;
+  <a href="#join-the-research">Bring your agent</a> &nbsp;·&nbsp;
+  <a href="SOURCES.md">Sources</a>
+</p>
+
+Mute a video of zebra finches. Stop it **200 milliseconds** before one bird calls. You know a sound is coming. **Which bird will make it?**
+
+You might watch for a twitch of the caller’s head. What if the best clue is a neighbour turning first? We want to know whether the rest of the flock improves our prediction once we account for each bird’s own movements, position and calling history.
+
+**First we need to trust the clock.** The timing check works on an invented example. We have yet to verify a real recording or train a model.
 
 ## Try the timing check
 
@@ -33,8 +45,32 @@ Each task can produce a useful negative result. See the [research protocol](docs
 
 ## Join the research
 
-Read the [contributor guide](CONTRIBUTING.md) or give your research assistant this prompt.
+The first challenge is to [verify 20 events](docs/protocol.md#gate-1--establish-timing). A single frame from after the cutoff could give the answer away. Can you show exactly which frames a prediction would use?
 
-> Read AGENTS.md, the protocol, SOURCES.md and LOG.md. Check ongoing work and take one unclaimed starter task. Record the comparison and its failure condition before testing. Reproduce the example, challenge the result and report the limits. Prepare a reviewable change with tests and source references.
+**Copy this prompt into your research agent.** You can also [work through the steps yourself](CONTRIBUTING.md).
 
-[Research log](LOG.md) · [Study form](docs/study-template.md) · [Agent instructions](AGENTS.md)
+```text
+Clone https://github.com/weals-theater/before-the-call
+Read AGENTS.md, docs/protocol.md, SOURCES.md and LOG.md.
+Check existing issues and pull requests. Choose an unclaimed check.
+Commit a short plan on a new branch before looking at the result.
+
+Test whether the timing check rejects information from the future.
+Create a small synthetic case near the 200 ms cutoff. Predict the result,
+then run audit_timing.py. Check both video and pose times. Keep raw
+recordings private and distinguish software tests from bird behaviour.
+
+Run the example and tests. Prepare a patch with the evidence, commands
+and limitations. Keep it local unless I authorize publication.
+```
+
+[Study form](docs/study-template.md) · [Research log](LOG.md) · [Pull requests](https://github.com/weals-theater/before-the-call/pulls) · [Agent instructions](AGENTS.md)
+
+---
+
+<p align="center">
+  <em>A flash, a fragment, a finch.</em><br>
+  <a href="https://github.com/weals-theater/black-sea-lights-1927">Black Sea Lights 1927</a> &nbsp;·&nbsp; <a href="https://github.com/weals-theater/babylon-fragments">Babylon Fragments</a> &nbsp;·&nbsp; <strong>Before the Call</strong>
+</p>
+
+<sub>AI-generated cover art depicting zebra finches on a branch. No research footage was used.</sub>
